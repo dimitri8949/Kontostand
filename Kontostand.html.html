@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      var count = 100;
+      const minCount = -100;
+      const maxCount = 1000;
+
+      // Einzahlung (100€)
+      function increaseCount() {
+        if (count + 100 > maxCount) {
+          alert("Sie können nicht mehr als 1000€ einzahlen.");
+        } else {
+          count += 100;
+          countAnzeigen();
+        }
+      }
+
+      // Auszahlung (100€)
+      function decreaseCount() {
+        if (count - 100 < minCount) {
+          alert("Sie können nicht unter -100€ gehen.");
+        } else {
+          count -= 100;
+          countAnzeigen();
+        }
+      }
+
+      // Kontostand anzeigen und überprüfen
+      function countAnzeigen() {
+        var element = document.getElementById("anzeige");
+        element.innerHTML = `Kontostand: ${count}€`;
+
+        // Kontostand unter 0 wird rot
+        if (count < 0) {
+          element.style.color = "red";
+        } else {
+          element.style.color = "black";
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Willkommen !</h1>
+    <button onclick="decreaseCount()">100€ Auszahlen</button>
+    <span id="anzeige">Kontostand: 0€</span>
+    <button onclick="increaseCount()">100€ Einzahlen</button>
+  </body>
+</html>
